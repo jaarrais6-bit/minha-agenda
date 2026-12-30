@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Minha Agenda</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="controle-tema">
+        <button id="alternarTema">☀️ Tema claro</button>
+      </div>
+      <h1>Minha Agenda</h1>
+
+      <p>Organize seus compromissos</p>
+      <button id="ativarNotificacoes">🔔 Ativar notificações</button>
+      <div class="estatisticas">
+        <div class="card-estatistica">
+          <h3>Total</h3>
+          <span id="total">0</span>
+        </div>
+
+        <div class="card-estatistica">
+          <h3>Concluídos</h3>
+          <span id="concluidos">0</span>
+        </div>
+
+        <div class="card-estatistica">
+          <h3>Pendentes</h3>
+          <span id="pendentes">0</span>
+        </div>
+
+        <div class="card-estatistica">
+          <h3>Prioridade alta</h3>
+          <span id="altaPrioridade">0</span>
+        </div>
+      </div>
+
+      <!-- CALENDÁRIO -->
+
+      <div class="progresso-container">
+        <div class="progresso-info">
+          <span>Progresso dos compromissos</span>
+          <span id="porcentagem">0%</span>
+        </div>
+
+        <div class="barra-fundo">
+          <div id="barraProgresso"></div>
+        </div>
+      </div>
+
+      <div class="calendario">
+        <div class="cabecalho-calendario">
+          <button id="mesAnterior">❮</button>
+
+          <h2 id="mesAno"></h2>
+
+          <button id="proximoMes">❯</button>
+        </div>
+
+        <div class="dias-semana">
+          <span>Dom</span>
+          <span>Seg</span>
+          <span>Ter</span>
+          <span>Qua</span>
+          <span>Qui</span>
+          <span>Sex</span>
+          <span>Sáb</span>
+        </div>
+
+        <div id="diasCalendario"></div>
+      </div>
+
+      <!-- FORMULÁRIO -->
+
+      <div class="formulario">
+        <input
+          type="text"
+          id="descricao"
+          placeholder="Digite seu compromisso"
+        />
+
+        <input type="date" id="data" />
+
+        <input type="time" id="horario" />
+
+        <!-- CATEGORIAS -->
+
+        <select id="categoria">
+          <option value="pessoal">Pessoal</option>
+          <option value="estudos">Estudos</option>
+          <option value="trabalho">Trabalho</option>
+          <option value="academia">Academia</option>
+          <option value="saude">Saúde</option>
+        </select>
+
+        <!-- PRIORIDADES -->
+
+        <select id="prioridade">
+          <option value="baixa">🟢 Baixa</option>
+          <option value="media" selected>🟡 Média</option>
+          <option value="alta">🔴 Alta</option>
+        </select>
+
+        <!-- BOTÃO DE CADASTRO -->
+
+        <button id="novoCompromisso">Novo compromisso</button>
+      </div>
+
+      <!-- LISTA DE COMPROMISSOS -->
+
+      <div class="pesquisa">
+        <input
+          type="search"
+          id="pesquisar"
+          placeholder="🔍 Pesquisar compromissos..."
+        />
+      </div>
+
+      <ul id="listaCompromissos"></ul>
+      <div class="backup">
+        <button id="exportar">📤 Exportar dados</button>
+
+        <button id="importar">📥 Importar dados</button>
+
+        <input type="file" id="arquivoBackup" accept=".json" hidden />
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
